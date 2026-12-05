@@ -1,5 +1,5 @@
 /* Service worker — cache estático para estudio offline en iPad */
-const CACHE = 'tai-tema1-v1';
+const CACHE = 'tai-tema1-v2';
 const ASSETS = [
   './',
   './index.html',
