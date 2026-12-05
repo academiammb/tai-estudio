@@ -429,3 +429,110 @@ button {
   letter-spacing: -0.04em;
   color: var(--accent2);
 }
+
+.nav-grid-6 { grid-template-columns: repeat(3, 1fr); }
+@media (min-width: 700px) {
+  .nav-grid-6 { grid-template-columns: repeat(6, 1fr); }
+}
+.toolbar-home { display:flex; gap:10px; margin: 0 0 18px; flex-wrap:wrap; }
+.section-label { margin:0 0 10px; font-size:.95rem; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+.icon-btn {
+  margin-left:auto; min-width:44px; min-height:44px; border-radius:14px;
+  border:1px solid var(--line); background:var(--card); font-size:1.2rem;
+}
+.hint { color:var(--muted); font-size:.9rem; line-height:1.45; margin-top:12px; }
+.input {
+  width:100%; min-height:48px; border-radius:12px; border:1px solid var(--line);
+  background:#0B1220; color:var(--text); padding:0 14px; font-size:1.1rem; margin:0 0 10px;
+}
+.btn-bad { background:rgba(248,113,113,.14); border-color:rgba(248,113,113,.35); color:var(--bad); }
+.srs-actions { margin-top:10px; }
+.timer {
+  font-variant-numeric: tabular-nums; font-weight:800; color:var(--warn);
+  font-size:1.05rem; letter-spacing:.04em;
+}
+.timer.urgent { color:var(--bad); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity:.55; } }
+
+body.font-lg { font-size: 18px; }
+body.font-xl { font-size: 20px; }
+body.read-mode {
+  background: #F4EFE6;
+  color: #1C1917;
+}
+body.read-mode .app,
+body.read-mode .reader,
+body.read-mode .q-card,
+body.read-mode .bloque-card,
+body.read-mode .nav-btn,
+body.read-mode .card-stage,
+body.read-mode .score-box,
+body.read-mode .hero {
+  background: #FFFBF5 !important;
+  color: #1C1917;
+  border-color: rgba(28,25,23,.12) !important;
+}
+body.read-mode .hero { background: linear-gradient(135deg,#D6C4A8,#FFFBF5 70%) !important; }
+body.read-mode .muted,
+body.read-mode .hint,
+body.read-mode p,
+body.read-mode .brand .eyebrow,
+body.read-mode .progress-pill,
+body.read-mode .sec-btn,
+body.read-mode .chip { color: #44403C !important; }
+body.read-mode .btn-primary { background:#1D4ED8; color:#fff; }
+
+.chuleta-card {
+  border:1px solid var(--line); border-radius:18px; background:var(--card);
+  padding:16px; margin-bottom:12px;
+}
+.chuleta-card h3 { margin:0 0 10px; font-size:1.05rem; color:var(--accent2); }
+.chuleta-card table { width:100%; border-collapse:collapse; font-size:.95rem; }
+.chuleta-card td {
+  border-top:1px solid var(--line); padding:10px 8px; vertical-align:top; line-height:1.4;
+}
+.chuleta-card td:first-child {
+  width:96px; font-weight:800; color:var(--accent2); font-family:var(--mono); font-size:.85rem;
+}
+
+.esquema-tabs { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+.esquema-tabs .btn.active { border-color:var(--accent); background:rgba(59,130,246,.18); }
+.schema { display:grid; gap:12px; }
+.schema-node {
+  border:1px solid var(--line); border-radius:14px; padding:12px 14px; text-align:center;
+  background:rgba(255,255,255,.03); font-weight:700;
+}
+.schema-node.root { background:rgba(59,130,246,.18); border-color:rgba(96,165,250,.35); }
+.schema-node small { display:block; font-weight:500; color:var(--muted); margin-top:4px; }
+.schema-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
+.schema-col { display:grid; gap:10px; }
+.schema-box {
+  border:1px solid var(--line); border-radius:14px; padding:12px 14px;
+  background:rgba(255,255,255,.03); display:grid; gap:4px;
+}
+.schema-box strong { color:var(--accent2); }
+.schema-box span { color:var(--muted); font-size:.92rem; line-height:1.35; }
+.schema-box.hot { border-color:rgba(251,191,36,.35); background:rgba(251,191,36,.08); }
+.schema-box.dog { border-color:rgba(52,211,153,.3); }
+.schema-box.org { border-color:rgba(96,165,250,.3); }
+.schema.pyramid { gap:10px; }
+.schema.pyramid .schema-box { text-align:center; }
+
+.block-stats {
+  text-align:left; margin:16px auto 0; max-width:420px;
+  display:grid; gap:8px;
+}
+.block-stat {
+  display:flex; justify-content:space-between; gap:10px;
+  padding:10px 12px; border-radius:12px; border:1px solid var(--line);
+  background:rgba(255,255,255,.03); font-size:.92rem;
+}
+.block-stat .pct { font-weight:800; color:var(--accent2); }
+
+body.read-mode .schema-node,
+body.read-mode .schema-box,
+body.read-mode .chuleta-card,
+body.read-mode .block-stat {
+  background:#FFFBF5 !important;
+  color:#1C1917;
+}

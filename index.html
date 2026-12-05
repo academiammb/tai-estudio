@@ -13,7 +13,6 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- PIN -->
   <div id="pinScreen" class="pin-screen">
     <div class="pin-card">
       <div class="eyebrow" style="color:var(--accent2);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700;margin-bottom:8px">Personal · iPad</div>
@@ -37,12 +36,11 @@
         <button type="button" data-k="ok">OK</button>
       </div>
       <div class="pin-error" id="pinError"></div>
-      <p style="margin-top:18px;font-size:.8rem;color:var(--muted)">PIN inicial: <strong style="color:var(--text)">1978</strong> (cámbialo en Ajustes tras entrar)</p>
+      <p style="margin-top:18px;font-size:.8rem;color:var(--muted)">PIN inicial: <strong style="color:var(--text)">1978</strong></p>
     </div>
   </div>
 
   <div id="app" class="app hidden">
-    <!-- HOME -->
     <section id="view-home">
       <div class="topbar">
         <div class="brand">
@@ -54,25 +52,32 @@
 
       <div class="hero">
         <h2 id="heroTitle">Constitución Española de 1978</h2>
-        <p id="heroSub">Derechos, garantías, suspensión y Corona. Pensado para estudiar en el iPad.</p>
+        <p id="heroSub">Derechos, garantías, suspensión y Corona. Pack completo para aprobar.</p>
       </div>
 
-      <div class="nav-grid">
-        <button class="nav-btn" data-go="flashcards"><span>Práctica</span><strong>Flashcards</strong></button>
-        <button class="nav-btn" data-go="test"><span>Examen</span><strong>Test</strong></button>
+      <div class="nav-grid nav-grid-6">
+        <button class="nav-btn" data-go="chuleta"><span>Memorizar</span><strong>Chuleta</strong></button>
+        <button class="nav-btn" data-go="esquemas"><span>Visual</span><strong>Esquemas</strong></button>
+        <button class="nav-btn" data-go="flashcards"><span>SRS</span><strong>Flashcards</strong></button>
+        <button class="nav-btn" data-go="test"><span>Práctica</span><strong>Test</strong></button>
+        <button class="nav-btn" data-go="examen"><span>Cronómetro</span><strong>Examen</strong></button>
         <button class="nav-btn" data-go="video"><span>Material</span><strong>Vídeo</strong></button>
-        <button class="nav-btn" data-go="settings"><span>Cuenta</span><strong>Ajustes</strong></button>
       </div>
 
-      <h3 style="margin:0 0 10px;font-size:1rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase">Temario</h3>
+      <div class="toolbar-home">
+        <button class="btn" id="btnFavHome" type="button">★ Favoritos</button>
+        <button class="btn" data-go="settings" type="button">Ajustes</button>
+      </div>
+
+      <h3 class="section-label">Temario</h3>
       <div class="bloque-list" id="bloqueList"></div>
     </section>
 
-    <!-- READER -->
     <section id="view-reader" class="hidden">
       <div class="view-header">
         <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
         <h2 id="readerTitle">Sección</h2>
+        <button class="icon-btn" id="btnFavSec" type="button" title="Favorito">☆</button>
       </div>
       <article class="reader" id="readerBody"></article>
       <div class="reader-actions">
@@ -81,31 +86,33 @@
       </div>
     </section>
 
-    <!-- FLASHCARDS -->
     <section id="view-flashcards" class="hidden">
       <div class="view-header">
         <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
-        <h2>Flashcards</h2>
+        <h2>Flashcards SRS</h2>
       </div>
-      <div class="card-meta" id="cardMeta">1 / 20 · toca la carta para girar</div>
+      <div class="card-meta" id="cardMeta">Pendientes hoy: 0</div>
       <div class="card-stage" id="cardStage" role="button" tabindex="0">
         <div>
           <div class="label" id="cardLabel">Pregunta</div>
           <div class="body" id="cardBody"></div>
         </div>
       </div>
-      <div class="card-actions">
-        <button class="btn" id="cardPrev" type="button">Anterior</button>
-        <button class="btn btn-primary" id="cardFlip" type="button">Girar</button>
-        <button class="btn" id="cardNext" type="button">Siguiente</button>
+      <div class="card-actions srs-actions hidden" id="srsActions">
+        <button class="btn btn-bad" id="cardAgain" type="button">Mal</button>
+        <button class="btn" id="cardGood" type="button">Bien</button>
+        <button class="btn btn-ok" id="cardEasy" type="button">Fácil</button>
       </div>
+      <div class="card-actions" id="srsFlipRow">
+        <button class="btn btn-primary" id="cardFlip" type="button">Mostrar respuesta</button>
+      </div>
+      <p class="hint" id="srsHint">Repetición espaciada: prioriza lo que se te resiste.</p>
     </section>
 
-    <!-- TEST -->
     <section id="view-test" class="hidden">
       <div class="view-header">
         <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
-        <h2>Test Tema 1</h2>
+        <h2>Test (con explicación)</h2>
       </div>
       <div id="testLive">
         <div class="test-bar"><span id="testProgress">1 / 15</span><span id="testScore">Aciertos: 0</span></div>
@@ -121,54 +128,121 @@
       <div id="testResult" class="score-box hidden">
         <div class="big" id="finalScore">0%</div>
         <p id="finalDetail" style="color:var(--muted)"></p>
+        <div id="blockStats" class="block-stats"></div>
         <div class="reader-actions" style="justify-content:center">
-          <button class="btn btn-primary" id="btnRetryTest" type="button">Repetir test</button>
-          <button class="btn" id="btnReviewFails" type="button">Repasar fallos</button>
+          <button class="btn btn-primary" id="btnRetryTest" type="button">Repetir</button>
+          <button class="btn" id="btnReviewFails" type="button">Solo fallos</button>
         </div>
       </div>
     </section>
 
-    <!-- VIDEO -->
+    <section id="view-examen" class="hidden">
+      <div class="view-header">
+        <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
+        <h2>Examen cronometrado</h2>
+      </div>
+      <div id="examSetup" class="q-card">
+        <h3>Simulacro</h3>
+        <p style="color:var(--muted);line-height:1.5">20 preguntas aleatorias · <strong>20 minutos</strong> · sin ver la explicación hasta el final. Ideal para entrenar ritmo de examen.</p>
+        <button class="btn btn-primary" id="btnStartExam" type="button">Empezar examen</button>
+      </div>
+      <div id="examLive" class="hidden">
+        <div class="test-bar">
+          <span id="examProgress">1 / 20</span>
+          <span class="timer" id="examTimer">20:00</span>
+        </div>
+        <div class="q-card">
+          <h3 id="examQText"></h3>
+          <div class="opciones" id="examOptions"></div>
+        </div>
+        <div class="reader-actions">
+          <button class="btn btn-primary" id="btnExamNext" type="button">Siguiente</button>
+        </div>
+      </div>
+      <div id="examResult" class="score-box hidden">
+        <div class="big" id="examFinalScore">0%</div>
+        <p id="examFinalDetail" style="color:var(--muted)"></p>
+        <div id="examBlockStats" class="block-stats"></div>
+        <div class="reader-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="btnExamAgain" type="button">Otro examen</button>
+          <button class="btn" data-back type="button">Inicio</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-chuleta" class="hidden">
+      <div class="view-header">
+        <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
+        <h2>Chuleta de artículos</h2>
+      </div>
+      <div id="chuletaList"></div>
+    </section>
+
+    <section id="view-esquemas" class="hidden">
+      <div class="view-header">
+        <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
+        <h2>Esquemas</h2>
+      </div>
+      <div class="esquema-tabs" id="esquemaTabs"></div>
+      <div class="q-card" id="esquemaBody"></div>
+    </section>
+
+    <section id="view-favoritos" class="hidden">
+      <div class="view-header">
+        <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
+        <h2>Favoritos</h2>
+      </div>
+      <div id="favList" class="sec-list"></div>
+      <p id="favEmpty" class="hint hidden">Aún no hay favoritos. Ábrelo desde una sección con ☆.</p>
+    </section>
+
     <section id="view-video" class="hidden">
       <div class="view-header">
         <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
         <h2>Vídeo Tema 1</h2>
       </div>
       <div class="video-wrap">
-        <video id="temaVideo" controls playsinline preload="metadata" poster="">
+        <video id="temaVideo" controls playsinline preload="metadata">
           <source src="./assets/tema1.mp4" type="video/mp4" />
-          Tu navegador no reproduce este vídeo.
         </video>
       </div>
-      <p class="video-note">Tu grabación del temario (guion + páginas). Úsala como apoyo visual mientras lees las secciones. Gira el iPad si lo necesitas.</p>
+      <p class="video-note">Tu grabación del temario. Apoyo visual mientras lees.</p>
     </section>
 
-    <!-- SETTINGS -->
     <section id="view-settings" class="hidden">
       <div class="view-header">
         <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
         <h2>Ajustes</h2>
       </div>
       <div class="q-card">
+        <h3>Lectura iPad</h3>
+        <div class="reader-actions">
+          <button class="btn" id="btnFontDown" type="button">A−</button>
+          <button class="btn" id="btnFontUp" type="button">A+</button>
+          <button class="btn" id="btnReadMode" type="button">Modo lectura</button>
+        </div>
+        <p class="hint" id="fontHint">Tamaño actual: normal</p>
+      </div>
+      <div class="q-card" style="margin-top:12px">
         <h3>Cambiar PIN</h3>
-        <p style="color:var(--muted);margin:0 0 12px">4 dígitos. Se guarda solo en este dispositivo.</p>
-        <input id="newPin" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN" style="width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0B1220;color:var(--text);padding:0 14px;font-size:1.1rem;margin-bottom:10px" />
+        <input id="newPin" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN (4 dígitos)" class="input" />
         <button class="btn btn-primary" id="btnSavePin" type="button">Guardar PIN</button>
         <p id="pinSaved" class="hidden" style="color:var(--ok);margin-top:10px">PIN actualizado.</p>
       </div>
       <div class="q-card" style="margin-top:12px">
         <h3>Progreso</h3>
         <p style="color:var(--muted)" id="settingsProgress"></p>
-        <button class="btn" id="btnResetProgress" type="button">Reiniciar progreso y fallos</button>
+        <button class="btn" id="btnResetProgress" type="button">Reiniciar todo (progreso, fallos, SRS)</button>
       </div>
       <div class="q-card" style="margin-top:12px">
         <h3>Instalar en iPad</h3>
-        <p style="color:var(--muted);margin:0;line-height:1.5">En Safari: Compartir → <strong>Añadir a pantalla de inicio</strong>. Así se abre a pantalla completa.</p>
+        <p style="color:var(--muted);margin:0;line-height:1.5">Safari → Compartir → <strong>Añadir a pantalla de inicio</strong>.</p>
       </div>
     </section>
   </div>
 
   <script src="./data/tema1.js"></script>
+  <script src="./data/extras.js"></script>
   <script src="./app.js"></script>
 </body>
 </html>
