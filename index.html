@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <title>TAI Estudio — Tema 1</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- PIN -->
+  <div id="pinScreen" class="pin-screen">
+    <div class="pin-card">
+      <div class="eyebrow" style="color:var(--accent2);letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:700;margin-bottom:8px">Personal · iPad</div>
+      <h1>TAI Tema 1</h1>
+      <p>Introduce tu PIN de 4 dígitos para entrar al estudio.</p>
+      <div class="pin-dots" id="pinDots" aria-hidden="true">
+        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="pin-pad" id="pinPad">
+        <button type="button" data-k="1">1</button>
+        <button type="button" data-k="2">2</button>
+        <button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button>
+        <button type="button" data-k="5">5</button>
+        <button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button>
+        <button type="button" data-k="8">8</button>
+        <button type="button" data-k="9">9</button>
+        <button type="button" data-k="clear">C</button>
+        <button type="button" data-k="0">0</button>
+        <button type="button" data-k="ok">OK</button>
+      </div>
+      <div class="pin-error" id="pinError"></div>
+      <p style="margin-top:18px;font-size:.8rem;color:var(--muted)">PIN inicial: <strong style="color:var(--text)">1978</strong> (cámbialo en Ajustes tras entrar)</p>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <!-- HOME -->
+    <section id="view-home">
+      <div class="topbar">
+        <div class="brand">
+          <span class="eyebrow">TAI · Estudio personal</span>
+          <strong>Tema 1</strong>
+        </div>
+        <div class="progress-pill" id="progressPill">0% estudiado</div>
+      </div>
+
+      <div class="hero">
+        <h2 id="heroTitle">Constitución Española de 1978</h2>
+        <p id="heroSub">Derechos, garantías, suspensión y Corona. Pensado para estudiar en el iPad.</p>
+      </div>
+
+      <div class="nav-grid">
+        <button class="nav-btn" data-go="flashcards"><span>Práctica</span><strong>Flashcards</strong></button>
+        <button class="nav-btn" data-go="test"><span>Examen</span><strong>Test</strong></button>
+        <button class="nav-btn" data-go="video"><span>Material</span><strong>Vídeo</strong></button>
+        <button class="nav-btn" data-go="settings"><span>Cuenta</span><strong>Ajustes</strong></button>
+      </div>
+
+      <h3 style="margin:0 0 10px;font-size:1rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase">Temario</h3>
+      <div class="bloque-list" id="bloqueList"></div>
+    </section>
+
+    <!-- READER -->
+    <section id="view-reader" class="hidden">
+      <div class="view-header">
+        <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
+        <h2 id="readerTitle">Sección</h2>
+      </div>
+      <article class="reader" id="readerBody"></article>
+      <div class="reader-actions">
+        <button class="btn btn-ok" id="btnMarkDone" type="button">Marcar estudiada</button>
+        <button class="btn" id="btnNextSec" type="button">Siguiente</button>
+      </div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section id="view-flashcards" class="hidden">
+      <div class="view-header">
+        <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
+        <h2>Flashcards</h2>
+      </div>
+      <div class="card-meta" id="cardMeta">1 / 20 · toca la carta para girar</div>
+      <div class="card-stage" id="cardStage" role="button" tabindex="0">
+        <div>
+          <div class="label" id="cardLabel">Pregunta</div>
+          <div class="body" id="cardBody"></div>
+        </div>
+      </div>
+      <div class="card-actions">
+        <button class="btn" id="cardPrev" type="button">Anterior</button>
+        <button class="btn btn-primary" id="cardFlip" type="button">Girar</button>
+        <button class="btn" id="cardNext" type="button">Siguiente</button>
+      </div>
+    </section>
+
+    <!-- TEST -->
+    <section id="view-test" class="hidden">
+      <div class="view-header">
+        <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
+        <h2>Test Tema 1</h2>
+      </div>
+      <div id="testLive">
+        <div class="test-bar"><span id="testProgress">1 / 15</span><span id="testScore">Aciertos: 0</span></div>
+        <div class="q-card">
+          <h3 id="qText"></h3>
+          <div class="opciones" id="qOptions"></div>
+          <div class="explicacion hidden" id="qExplain"></div>
+        </div>
+        <div class="reader-actions">
+          <button class="btn btn-primary hidden" id="btnNextQ" type="button">Siguiente pregunta</button>
+        </div>
+      </div>
+      <div id="testResult" class="score-box hidden">
+        <div class="big" id="finalScore">0%</div>
+        <p id="finalDetail" style="color:var(--muted)"></p>
+        <div class="reader-actions" style="justify-content:center">
+          <button class="btn btn-primary" id="btnRetryTest" type="button">Repetir test</button>
+          <button class="btn" id="btnReviewFails" type="button">Repasar fallos</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section id="view-video" class="hidden">
+      <div class="view-header">
+        <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
+        <h2>Vídeo Tema 1</h2>
+      </div>
+      <div class="video-wrap">
+        <video id="temaVideo" controls playsinline preload="metadata" poster="">
+          <source src="./assets/tema1.mp4" type="video/mp4" />
+          Tu navegador no reproduce este vídeo.
+        </video>
+      </div>
+      <p class="video-note">Tu grabación del temario (guion + páginas). Úsala como apoyo visual mientras lees las secciones. Gira el iPad si lo necesitas.</p>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="hidden">
+      <div class="view-header">
+        <button class="back-btn" data-back type="button" aria-label="Volver">←</button>
+        <h2>Ajustes</h2>
+      </div>
+      <div class="q-card">
+        <h3>Cambiar PIN</h3>
+        <p style="color:var(--muted);margin:0 0 12px">4 dígitos. Se guarda solo en este dispositivo.</p>
+        <input id="newPin" inputmode="numeric" maxlength="4" placeholder="Nuevo PIN" style="width:100%;min-height:48px;border-radius:12px;border:1px solid var(--line);background:#0B1220;color:var(--text);padding:0 14px;font-size:1.1rem;margin-bottom:10px" />
+        <button class="btn btn-primary" id="btnSavePin" type="button">Guardar PIN</button>
+        <p id="pinSaved" class="hidden" style="color:var(--ok);margin-top:10px">PIN actualizado.</p>
+      </div>
+      <div class="q-card" style="margin-top:12px">
+        <h3>Progreso</h3>
+        <p style="color:var(--muted)" id="settingsProgress"></p>
+        <button class="btn" id="btnResetProgress" type="button">Reiniciar progreso y fallos</button>
+      </div>
+      <div class="q-card" style="margin-top:12px">
+        <h3>Instalar en iPad</h3>
+        <p style="color:var(--muted);margin:0;line-height:1.5">En Safari: Compartir → <strong>Añadir a pantalla de inicio</strong>. Así se abre a pantalla completa.</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="./data/tema1.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
